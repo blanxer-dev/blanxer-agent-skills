@@ -48,11 +48,11 @@ Some stores (Platinum with advanced inventory; one outlet is enough) let shopper
 
 Keep it; restyle it through the `bx-pickup*` classes. Never build a pickup choice yourself, and never offer it when `store_pickup` is missing or empty. Older package versions simply show delivery only. Test it with phone `0000000000` like any order.
 
-## Offers (stores on the Offers plugin)
+## Offers (every store)
 
 Full spec: https://developers.blanxer.com/api-docs/checkout.md#offers
 
-- `GET /public/promotions/<store_id>` → `{ enabled, data, settings, server_time }`. `enabled: false` = not on Offers: coupons below. `useOffers()` in the package.
+- `GET /public/promotions/<store_id>` → `{ enabled, data, settings, server_time }`. `enabled: false` = Blanxer has offers off right now: coupons below. `useOffers()` in the package.
 - The cart is priced by the server: `POST /public/promotions/<store_id>/quote` with the shopper's lines (`product`, `variant`, `quantity`), `code`, `place`, `payment`, `phone`, `removed_offers`, `gift_choices`. It returns `lines` (per-line `allocations`, `net`, `free_qty`, `added_by` on gift lines), `applications`, `code` (`applied` / `rejected` + `message`), `delivery`, `totals` and `messages`. `useCartQuote()` calls it, debounced. Rate limit 300 per 10 minutes per IP. It holds nothing.
 - **Show the quote; never compute a discount** (rule 13). Customization charges aren't in the quote's totals; add them.
 - Lines with `added_by` are gifts or free items the server added. Show them ("Free"), never send them back in a quote or an order.

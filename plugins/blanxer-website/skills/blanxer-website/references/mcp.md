@@ -22,7 +22,7 @@ The merchant signs in to Blanxer in the browser. You never see a key.
 | Verify Google Search Console, add GA/GTM | `blanxer_update_seo_settings { verification }` (newer Blanxer) or `blanxer_set_site_verification`; GA/GTM always `blanxer_set_site_verification` | `check_domain.seo.verification`, store plugins → `verificationMetadata` (meta tags) and `<Pixel>` (GA, GTM, Clarity, Meta Pixel) |
 | Add products the merchant describes or sends photos of | `blanxer_create_product`, `blanxer_bulk_create_products`, `blanxer_bulk_import_products`, `blanxer_upload_product_image`, `blanxer_request_image_upload` | product endpoints |
 | Create categories and brands for the menus | `blanxer_create_category`, `blanxer_create_brand`, `blanxer_reorder_categories` | categories / brands |
-| Set up launch offers and codes | Offers stores: `blanxer_create_offer` (below). Other stores: `blanxer_create_coupon` | `/public/promotions` (Offers) or coupons |
+| Set up launch offers and codes | `blanxer_create_offer` (below) | `/public/promotions` |
 | Fix delivery places, charges and COD | `blanxer_get_delivery_charges`, `blanxer_update_delivery_charges` | delivery table |
 | Change the store name or description (shared with the Blanxer site) | `blanxer_update_store_profile` | `check_domain.name`, `description` |
 | Change logo, favicon, brand name or colours (shared with the Blanxer site) | `blanxer_update_appearance` | `check_domain.customization` |
@@ -76,11 +76,11 @@ A custom site reads these from `check_domain.seo` (the IndexNow key there is pub
 
 ## Launch offers
 
-Discounts, codes, free delivery over an amount, buy more save more, buy X get Y, free gifts and bundles are **offers**, on stores with the **Offers** plugin.
+Discounts, codes, free delivery over an amount, buy more save more, buy X get Y, free gifts and bundles are **offers**. Every store has them (since 2026-10-20): there is nothing to install or turn on.
 
-- `blanxer_get_store_context` says whether the store is on Offers (`offers.enabled`). Every plan can have it. The owner or a manager turns it on in the Blanxer dashboard (Offers in the menu); it can't be turned on through the MCP. Turning it on moves the store's coupons into Offers with the same codes and counts.
-- Not on Offers: a code is a coupon (`blanxer_create_coupon`, website checkout only). Everything else needs Offers.
-- On Offers: `blanxer_how_to { operation }` with `create_discount_code`, `create_automatic_offer`, `buy_more_save_more`, `buy_x_get_y`, `free_gift`, `bundle_offer` or `offer_performance` gives the exact call.
+- Only while `GET /public/promotions/<store_id>` answers `enabled: false` (Blanxer has offers off on its servers) is a code a coupon (`blanxer_create_coupon`, website checkout only).
+- A sale price on many products for some days, or a flash sale, is a **campaign**: `blanxer_create_offer_campaign` (it previews first and switches the Offer Campaigns plugin on with the same yes). The products' own prices change while it runs, so the site shows them the next time it reads the products.
+- `blanxer_how_to { operation }` with `create_discount_code`, `create_automatic_offer`, `buy_more_save_more`, `buy_x_get_y`, `free_gift`, `bundle_offer` or `offer_performance` gives the exact call.
 
 | Tool | What |
 |---|---|
